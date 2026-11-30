@@ -24,7 +24,7 @@ window.KW_CONTENT = (function () {
     /* Geld & betalen */
     "bankrekening": { title: "Een bankrekening", keywords: ["bank", "rekening", "betaalrekening", "pinpas", "bankpas"] },
     "betalen": { title: "Betalen", keywords: ["pinnen", "tikkie", "ideal", "contant", "betaalverzoek"] },
-    "sparen": { title: "Sparen", keywords: ["spaarrekening", "spaargeld", "buffer"] },
+    "sparen": { title: "Sparen", keywords: ["spaarrekening", "spaargeld", "buffer", "zakgeld"] },
     "budgetteren": { title: "Budgetteren", keywords: ["budget", "begroting", "huishoudboekje", "overzicht"] },
     "bruto-netto": { title: "Bruto en netto", keywords: ["bruto", "netto", "loon", "inhouding"] },
     "belastingen": { title: "Belastingen", keywords: ["belasting", "aangifte", "belastingaangifte", "belastingdienst", "loonheffing"] },
@@ -169,7 +169,7 @@ window.KW_CONTENT = (function () {
       when: "Vaak tussen 15 en 17",
       lead: "Je gaat voor het eerst werken. Wat spreek je af, en wat staat er straks op je loonstrook?",
       image: null,
-      phases: ["15-17"],
+      phases: ["14-15", "16-17"],
       topics: ["solliciteren", "minimumjeugdloon", "arbeidscontract", "loonstrook", "bruto-netto", "vakantiegeld", "vragen-werkgever"]
     },
     {
@@ -178,7 +178,7 @@ window.KW_CONTENT = (function () {
       when: "Rond je 18e verjaardag",
       lead: "Als je 18 wordt, ga je meer zelf regelen. Welke onderwerpen komen er op je af?",
       image: null,
-      phases: ["15-17", "18-20"],
+      phases: ["16-17", "18-19"],
       topics: ["zorgverzekering", "eigen-risico", "zorgtoeslag", "digid", "financiele-verantwoordelijkheid"]
     },
     {
@@ -187,7 +187,7 @@ window.KW_CONTENT = (function () {
       when: "Na de middelbare school",
       lead: "Je kiest een opleiding. Hoe zit het met aanmelden, studiekosten en DUO?",
       image: null,
-      phases: ["18-20"],
+      phases: ["18-19"],
       topics: ["studiekeuze", "aanmelden-opleiding", "studiekosten", "studiefinanciering", "duo", "studentenreisproduct"]
     },
     {
@@ -196,53 +196,14 @@ window.KW_CONTENT = (function () {
       when: "Als je zelf gaat wonen",
       lead: "Je eerste eigen kamer. Waar let je op bij een huurcontract en vaste lasten?",
       image: null,
-      phases: ["18-20"],
+      phases: ["20-21"],
       topics: ["op-kamers", "huurcontract", "borg", "servicekosten", "inschrijven-gemeente", "energie-internet", "vaste-lasten", "huurrechten"]
     }
   ];
 
-  var phases = [
-    {
-      key: "12-14",
-      image: "assets/levensfases/12-14.webp",
-      alt: "Collage van de levensfase 12 tot en met 14 jaar met onderwerpen over een telefoon, geld, DigiD en online veiligheid.",
-      age: "12–14 jaar",
-      title: "Mijn eerste stappen",
-      description: "Je krijgt steeds meer vrijheid en maakt je eerste eigen keuzes. Hoe werkt je bankrekening? Wat kost een telefoonabonnement? En waarom is DigiD belangrijk? Ontdek stap voor stap hoe de wereld om je heen werkt.",
-      topics: ["telefoonabonnement", "bankrekening", "betalen", "sparen", "digid", "online-veiligheid", "onderwijsroutes"],
-      situations: []
-    },
-    {
-      key: "15-17",
-      image: "assets/levensfases/15-17.webp",
-      alt: "Collage van de levensfase 15 tot en met 17 jaar met onderwerpen over een bijbaan, loonstrook, contracten en studiekeuze.",
-      age: "15–17 jaar",
-      title: "Ik regel steeds meer",
-      description: "Je eerste bijbaan, je eigen salaris en keuzes over je toekomst. Je krijgt meer mogelijkheden, maar ook nieuwe vragen. Leer hoe je een loonstrook begrijpt en waar je op let bij een contract.",
-      topics: ["eerste-bijbaan", "solliciteren", "loonstrook", "arbeidscontract", "minimumjeugdloon", "studiekeuze", "onderwijsroutes"],
-      situations: ["eerste-bijbaan", "bijna-18"]
-    },
-    {
-      key: "18-20",
-      image: "assets/levensfases/18-20.webp",
-      alt: "Collage van de levensfase 18 tot en met 20 jaar met onderwerpen over zorgverzekering, DUO, studeren, geld en op kamers gaan.",
-      age: "18–20 jaar",
-      title: "Er verandert veel",
-      description: "Je wordt meerderjarig en ineens verandert er van alles. Van je zorgverzekering tot DUO en misschien je eerste eigen kamer. Ontdek wat voor jou speelt en hoe je zaken zelf kunt regelen.",
-      topics: ["zorgverzekering", "eigen-risico", "zorgtoeslag", "studiefinanciering", "duo", "op-kamers", "huurcontract", "vaste-lasten"],
-      situations: ["bijna-18", "studeren", "op-kamers"]
-    },
-    {
-      key: "21-24",
-      image: "assets/levensfases/21-24.webp",
-      alt: "Collage van de levensfase 21 tot en met 24 jaar met onderwerpen over werk, salaris, wonen, pensioen en vaste lasten.",
-      age: "21–24 jaar",
-      title: "Op eigen benen",
-      description: "Misschien rond je je studie af, begin je aan een nieuwe baan of ga je zelfstandig wonen. Je krijgt meer zaken rond werk, inkomen en je huishouden zelf te regelen.",
-      topics: ["salaris", "arbeidsvoorwaarden", "pensioen", "student-naar-werkende", "huurcontract", "belastingen", "vaste-lasten", "budgetteren"],
-      situations: []
-    }
-  ];
+  // Levensfasen (zeven groepen van twee leeftijden): js/data/levensfasen.js
+  var phases = window.KW_PHASES;
+  phases.forEach(function (phase) { phase.age = phase.ages[0] + "–" + phase.ages[1] + " jaar"; });
 
   /* Informatiebronnen. Dit zijn bronnen, geen samenwerkingspartners.
      kind: "overheid"      = overheid of publieke uitvoeringsorganisatie
@@ -256,6 +217,13 @@ window.KW_CONTENT = (function () {
     { id: "nibud", name: "Nibud", topic: "Geldzaken en budgetteren", url: "https://www.nibud.nl/", kind: "onafhankelijk" }
   ];
   var REVIEW_STATES = ["niet-gecontroleerd", "gecontroleerd", "opnieuw-controleren"];
+
+  // Onderwerpen die bij een leeftijdspagina horen (js/data/onderwerpen-NN.js).
+  var extra = window.KW_EXTRA_TOPICS || {};
+  Object.keys(extra).forEach(function (id) {
+    if (topics[id]) throw new Error("Dubbel onderwerp: " + id);
+    topics[id] = extra[id];
+  });
 
   // Vul elk onderwerp aan met zijn id, standaardstatus en de plekken waar het voorkomt.
   Object.keys(topics).forEach(function (id) {
@@ -311,7 +279,7 @@ window.KW_CONTENT = (function () {
       questions: ["Welke zaken moet je vanaf je achttiende zelf regelen?", "Waar zou je betrouwbare informatie zoeken?", "Welke vaste lasten horen bij zelfstandig wonen?"]
     },
     {
-      age: "21–24 jaar",
+      age: "21–25 jaar",
       title: "Op eigen benen",
       topics: ["salaris", "arbeidsvoorwaarden", "pensioen", "student-naar-werkende", "huurcontract", "belastingen", "vaste-lasten", "budgetteren"],
       learning: "Jongvolwassenen bouwen verder aan hun zelfstandigheid. Ze leren overzicht houden over werk, inkomen, wonen en langetermijnkeuzes zoals belastingen, pensioen en een passend budget.",
